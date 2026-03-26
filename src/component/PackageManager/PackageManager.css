@@ -1,0 +1,349 @@
+
+.pm-container {
+  padding: 20px;
+  max-width: 1120px;
+ 
+  margin-left: 230px;
+}
+
+/* 2. Header Section */
+.pm-header {
+  margin-bottom: 30px;
+}
+
+.pm-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.pm-icon {
+  font-size: 2.2rem;
+  color: #4361ee; /* Primary Color */
+  background: #eef2ff;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.pm-title h2 {
+  font-size: 1.6rem;
+  color: #1a1a2e; /* Dark Color */
+  margin-bottom: 2px;
+}
+
+.pm-title p {
+  font-size: 0.9rem;
+  color: #6c757d; /* Gray Color */
+}
+
+/* 3. Content Layout (Form + List) */
+.pm-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* Form chhota, List bada */
+  gap: 25px;
+  align-items: flex-start;
+}
+
+/* 4. Form Card (Left Side) */
+.pm-form-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  padding: 25px;
+  position: sticky;
+  top: 20px; /* Scroll karne par form upar chipka rahe */
+  border: 1px solid #f0f0f0;
+}
+
+.form-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.form-card-header h3 {
+  font-size: 1.1rem;
+  color: #1a1a2e;
+}
+
+.btn-cancel-edit {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff0f0;
+  color: #ef476f;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn-cancel-edit:hover {
+  background: #ffe8ec;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6c757d;
+}
+
+.input-icon-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.input-icon-wrapper input {
+  width: 100%;
+  padding: 10px 10px 10px 35px;
+  border: 2px solid #e9e9e9;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+
+.input-icon-wrapper input:focus {
+  border-color: #4361ee;
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.05);
+}
+
+/* Submit Button */
+.btn-add {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #4361ee 0%, #4895ef 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+}
+
+.btn-add.btn-update {
+  background: linear-gradient(135deg, #06d6a0 0%, #1b9aaa 100%); /* Green for Update */
+  box-shadow: 0 4px 15px rgba(6, 214, 160, 0.3);
+}
+
+.btn-add:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 5. List Section (Right Side) */
+.pm-list-section {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  padding: 20px;
+  border: 1px solid #f0f0f0;
+}
+
+.list-header {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.list-header h3 {
+  font-size: 1.1rem;
+  color: #1a1a2e;
+}
+
+/* Grid for Package Cards */
+.pm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+/* Individual Package Card */
+.pm-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 15px;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.pm-card:hover {
+  border-color: #4361ee;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.pm-card.editing {
+  border: 2px solid #06d6a0; /* Green border when editing */
+  background: #f0fdf9;
+}
+
+.pm-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.pm-card-top h4 {
+  font-size: 1.1rem;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.pm-card-actions {
+  display: flex;
+  gap: 5px;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.2s;
+}
+
+.pm-card:hover .pm-card-actions {
+  opacity: 1; /* Show on hover */
+}
+
+.btn-edit-icon {
+  background: #e0e7ff;
+  color: #4361ee;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-edit-icon:hover {
+  background: #4361ee;
+  color: white;
+}
+
+.btn-delete-icon {
+  background: #ffe8ec;
+  color: #ef476f;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-delete-icon:hover {
+  background: #ef476f;
+  color: white;
+}
+
+/* Card Body */
+.pm-card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.pm-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.pm-stat svg {
+  color: #4895ef;
+}
+
+.pm-price-tag {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #06d6a0;
+}
+
+.pm-price-tag span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #6c757d;
+}
+
+.no-packages {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  color: #6c757d;
+}
+
+/* --- RESPONSIVE / MOBILE STYLES --- */
+@media (max-width: 900px) {
+  /* Content ko vertical stack mein convert karo */
+  .pm-content {
+    grid-template-columns: 1fr;
+  }
+
+  /* Mobile par form sticky na rahe, normal flow mein aaye */
+  .pm-form-card {
+    position: static;
+    margin-bottom: 20px;
+  }
+  
+  /* Cards ko adjust karo */
+  .pm-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .pm-container{
+    margin-left:-10px ;
+  }
+  .pm-title {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pm-card-actions {
+    opacity: 1; /* Mobile par hamesha visible */
+  }
+}

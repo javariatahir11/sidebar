@@ -1,0 +1,250 @@
+/* --- Main Container --- */
+.p-container {
+  padding: 20px;
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Header Section --- */
+.p-header {
+  margin-bottom: 25px;
+}
+
+.p-header h2 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.p-subtext {
+  margin: 5px 0 0;
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+/* --- Search Controls --- */
+.p-controls {
+  margin-bottom: 20px;
+}
+
+.p-input {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 15px;
+  border: 1px solid #dcdde1;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.p-input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* --- Table Wrapper --- */
+.p-table-wrapper {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  overflow: hidden; /* Handles rounded corners */
+}
+
+/* --- Table Styling --- */
+.p-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px; /* Ensures horizontal scroll on small desktops */
+}
+
+.p-table thead tr {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.p-table th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  color: #34495e;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.p-table td {
+  padding: 15px;
+  border-bottom: 1px solid #e9ecef;
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+/* Row Styling */
+.paused-row {
+  transition: background 0.2s;
+}
+
+.paused-row:hover {
+  background-color: #fbfbfb;
+}
+
+/* --- Action Buttons Styling --- */
+.action-cell {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+/* Renew Button - Fixed Width as requested */
+.btn-renew {
+  background-color: #27ae60;
+  color: white;
+  width: 90px; /* Fixed width */
+}
+
+.btn-renew:hover {
+  background-color: #219150;
+  transform: translateY(-1px);
+}
+
+.btn-change {
+  background-color: #f39c12;
+  color: white;
+}
+
+.btn-change:hover {
+  background-color: #d68910;
+}
+
+.btn-delete {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #c0392b;
+}
+
+/* No Data Message */
+.no-data {
+  text-align: center;
+  padding: 30px;
+  color: #95a5a6;
+}
+
+/* ========================================= */
+/*      RESPONSIVE MOBILE STYLING            */
+/* ========================================= */
+@media (max-width: 768px) {
+  
+  .p-container {
+      width: 380px;
+      margin-left:-20px !important ;
+      margin-top: 20px;
+  }
+
+  .p-table-wrapper {
+      overflow-x: hidden; /* Disable horizontal scroll */
+      border-radius: 0; /* Full width on very small screens */
+  }
+
+  /* Hide the standard table header on mobile */
+  .p-table thead {
+      display: none; 
+  }
+
+  /* Make the table body behave like a block of cards */
+  .p-table tbody {
+      display: block;
+      width: 100%;
+  }
+
+  .p-table tr {
+      display: block;
+      margin-bottom: 15px;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      padding: 15px;
+  }
+
+  .p-table td {
+      /* Display each cell as a key-value row */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: right;
+      border-bottom: 1px solid #f1f1f1;
+      padding: 10px 0;
+  }
+
+  /* Last td (Actions) needs full width and different layout */
+  .p-table td:last-child {
+      border-bottom: none;
+      justify-content: center; /* Center buttons */
+      margin-top: 10px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+      background-color: #fafafa;
+      border-radius: 0 0 8px 8px;
+  }
+
+  /* Create labels for data using pseudo-elements */
+  .p-table td::before {
+      content: attr(data-label);
+      font-weight: bold;
+      color: #7f8c8d;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-right: 10px;
+  }
+
+  /* Specific styling for Action cell label */
+  .p-table td:last-child::before {
+      content: "Actions"; /* Label for the action column */
+      margin-bottom: 10px;
+      display: block;
+      width: 100%;
+      text-align: center;
+  }
+
+  /* Mobile Button Styling */
+  .action-cell {
+      width: 100%;
+      justify-content: center;
+      gap: 10px;
+  }
+
+  /* Make buttons grow slightly to fit nicely, or keep fixed */
+  .btn-action {
+      flex: 1; /* Buttons take equal width */
+      max-width: 100px;
+      padding: 10px 5px;
+  }
+  
+  /* Ensure 90px width on mobile inside the flex container */
+  .btn-renew {
+      width: 90px; 
+      flex-grow: 0; /* Don't stretch, keep it 90px */
+  }
+}

@@ -1,0 +1,460 @@
+/* --- Main Container --- */
+.rc-container {
+  padding: 20px;
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  width: 1030px;
+  margin-left: 240px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Header Section --- */
+.rc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.rc-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.rc-title h2 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 22px;
+}
+
+.rc-title p {
+  margin: 3px 0 0;
+  color: #7f8c8d;
+  font-size: 13px;
+}
+
+.rc-icon {
+  background: #27ae60;
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+}
+
+.rc-search {
+  padding: 10px 15px;
+  border: 1px solid #dcdde1;
+  border-radius: 25px;
+  width: 250px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.rc-search:focus {
+  outline: none;
+  border-color: #27ae60;
+}
+
+/* --- Content Layout --- */
+.rc-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+}
+
+/* --- Table Section --- */
+.rc-table-wrapper {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.rc-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.rc-table th {
+  background: #f8f9fa;
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+  border-bottom: 2px solid #eee;
+}
+
+.rc-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 14px;
+  color: #333;
+}
+
+.rc-table tr {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.rc-table tbody tr:hover {
+  background: #f9fff9;
+}
+
+.active-row {
+  background-color: #e8f8f0 !important;
+  border-left: 3px solid #27ae60;
+}
+
+/* Status Badges */
+.pkg-badge {
+  background: #eef2ff;
+  color: #4361ee;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.text-red {
+  color: #e74c3c;
+  font-weight: 500;
+}
+
+.expiring-tag {
+  background: #ffeaa7;
+  color: #d35400;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-left: 5px;
+  text-transform: uppercase;
+}
+
+/* Action Buttons */
+.action-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btns button {
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.action-btns button:hover {
+  transform: translateY(-2px);
+}
+
+.btn-renew { background: #e8f8f0; color: #27ae60; }
+.btn-edit-sm { background: #fff3cd; color: #f39c12; }
+.btn-delete-sm { background: #fce4ec; color: #e74c3c; }
+
+/* --- Side Panel --- */
+.rc-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.rc-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  padding: 25px;
+  position: sticky;
+  top: 20px;
+}
+
+.rc-card h3 {
+  margin: 0 0 5px;
+  color: #333;
+}
+
+.rc-card .sub-text {
+  margin: 0 0 20px;
+  color: #888;
+  font-size: 13px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.d-item span {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.d-item p {
+  margin: 0;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Panel Action Buttons */
+.panel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.panel-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn-renew-large { background: #27ae60; color: white; }
+.btn-renew-large:hover { background: #219150; }
+
+.btn-edit-large { background: #f39c12; color: white; }
+.btn-edit-large:hover { background: #d68910; }
+
+.btn-delete-large { background: #fff; border: 1px solid #e74c3c; color: #e74c3c; }
+.btn-delete-large:hover { background: #e74c3c; color: white; }
+
+/* --- Edit Form --- */
+.edit-form {
+  animation: fadeIn 0.3s ease;
+}
+
+.edit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.edit-header h3 { color: #333; font-size: 18px; }
+
+.close-btn {
+  background: #f0f0f0;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #27ae60;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+}
+
+.btn-save {
+  width: 100%;
+  padding: 12px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-save:hover { background: #219150; }
+
+/* --- Empty State --- */
+.rc-empty {
+  background: white;
+  border-radius: 10px;
+  padding: 40px;
+  text-align: center;
+  color: #aaa;
+}
+
+.rc-empty svg { font-size: 40px; margin-bottom: 10px; opacity: 0.5; }
+
+.no-data { text-align: center; padding: 20px; color: #888; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.pulse { animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(39, 174, 96, 0); } 100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); } }
+
+/* ========================================= */
+/*      RESPONSIVE MOBILE STYLING            */
+/* ========================================= */
+
+/* Tablet View */
+@media (max-width: 992px) {
+  .rc-content {
+    grid-template-columns: 1fr;
+  }
+
+  .rc-panel {
+    order: -1;
+    margin-bottom: 20px;
+  }
+
+  .rc-card {
+    position: static;
+  }
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+  
+  .rc-container {
+    width: 100%;
+    margin-left: 0;
+    padding: 15px 10px;
+    background-color: #f4f6f9;
+    box-sizing: border-box;
+  }
+
+  .rc-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rc-search {
+    width: 100%;
+  }
+
+  /* Mobile Table: Card Style */
+  .rc-table-wrapper {
+    overflow-x: hidden;
+    border-radius: 8px;
+  }
+
+  .rc-table thead {
+    display: none;
+  }
+
+  .rc-table tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: white;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  .rc-table td {
+    /* Text Left Side */
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+    border: none;
+    border-bottom: 1px solid #f1f1f1;
+    padding: 8px 0;
+    text-align: left;
+  }
+
+  /* Labels (Name, Phone, etc.) - LEFT SIDE & BLACK */
+  .rc-table td::before {
+    content: attr(data-label);
+    font-weight: 700 !important;
+    color: #000000 !important;
+    text-transform: uppercase;
+    font-size: 12px;
+    margin-right: 15px;
+    text-align: left;
+    min-width: 80px; /* Fixed width for alignment */
+  }
+
+  /* Value Text */
+  .rc-table td {
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* Action Buttons Container - LEFT ALIGNED */
+  .rc-table td:last-child {
+    border-bottom: none;
+    justify-content: flex-start; /* CHANGE: Buttons start from left */
+    background: #f9f9f9;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 6px;
+    border-top: 1px dashed #ddd;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Label for Actions header */
+  .rc-table td:last-child::before {
+    width: 100%;
+    text-align: left; /* CHANGE: Label text left */
+    margin-bottom: 5px;
+    color: #555;
+    min-width: auto;
+  }
+
+  .action-btns {
+    width: 100%;
+    justify-content: flex-start; /* CHANGE: Buttons container align left */
+  }
+
+  .action-btns button {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Detail Grid in Panel */
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

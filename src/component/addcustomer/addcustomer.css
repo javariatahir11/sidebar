@@ -1,0 +1,266 @@
+/* --- addcustomer.css --- */
+
+/* 1. Container & Layout */
+.add-cust-container {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* 2. Header Section */
+.ac-header {
+  margin-bottom: 25px;
+}
+
+.ac-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.ac-icon {
+  font-size: 2.5rem;
+  color: var(--primary); /* Dashboard variables use ho rahe hain */
+  background: #eef2ff;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.ac-title h2 {
+  font-size: 1.6rem;
+  color: var(--dark);
+  margin-bottom: 2px;
+}
+
+.ac-title p {
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+/* 3. Form Card */
+.ac-form-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  padding: 30px;
+  border: 1px solid #f0f0f0;
+}
+
+/* 4. Form Sections */
+.form-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.form-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 10px;
+}
+
+.form-section h3 {
+  font-size: 1.1rem;
+  color: var(--dark);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-section h3::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 18px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+/* 5. Grid Layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Full width for specific fields */
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* 6. Input Groups (Icons Style) */
+.input-group {
+  position: relative;
+  margin-bottom: 5px;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px 15px 12px 40px; /* Left padding for icon */
+  border: 2px solid #e9e9e9;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+/* Focus Effects */
+.input-group input:focus,
+.input-group select:focus {
+  border-color: var(--primary);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.05);
+  outline: none;
+}
+
+.input-group input:focus + .input-icon,
+.input-group select:focus + .input-icon {
+  color: var(--primary);
+}
+
+/* Placeholder Color */
+::placeholder {
+  color: #bbb;
+}
+
+/* 7. Package Info Display (Shows Speed and Price) */
+.package-info-display {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  background: #f8f9ff;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px dashed #d0dbff;
+}
+
+.pkg-detail-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pkg-icon {
+  font-size: 1.2rem;
+  color: var(--primary);
+  background: white;
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.pkg-detail-item span {
+  font-size: 0.75rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pkg-detail-item p {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+}
+
+.pkg-detail-item.highlight p {
+  color: var(--success);
+}
+
+/* 8. Submit Button */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+  margin-top: 10px;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+}
+
+.btn-submit:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 9. Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animated { animation: fadeIn 0.3s ease-out forwards; }
+
+/* --- RESPONSIVE / MOBILE STYLES --- */
+@media (max-width: 600px) {
+  .add-cust-container {
+    padding: 15px;
+  }
+
+  .ac-title {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .ac-icon {
+    font-size: 2rem;
+    padding: 12px;
+  }
+
+  .ac-title h2 {
+    font-size: 1.4rem;
+  }
+
+  .ac-form-card {
+    padding: 20px 15px;
+  }
+
+  /* Mobile par inputs full width */
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .package-info-display {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pkg-detail-item {
+    justify-content: space-between;
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .pkg-icon {
+    background: #f0f0f0;
+  }
+}
